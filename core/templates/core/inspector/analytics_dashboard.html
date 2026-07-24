@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Аналитика{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+        <div>
+            <h1 class="h2 mb-1">Модуль аналитики</h1>
+            <div class="text-muted">{{ institution.nazvanie }}</div>
+        </div>
+        <a href="{% url 'inspector_dashboard' %}" class="btn btn-outline-secondary">
+            Назад
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow h-100 border-start-danger border-0">
+                <div class="card-body">
+                    <div class="text-muted">Высокий риск</div>
+                    <div class="h3 mb-0">{{ analytics.high_risk }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow h-100 border-start-warning border-0">
+                <div class="card-body">
+                    <div class="text-muted">Средний риск</div>
+                    <div class="h3 mb-0">{{ analytics.medium_risk }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow h-100 border-start-success border-0">
+                <div class="card-body">
+                    <div class="text-muted">Низкий риск</div>
+                    <div class="h3 mb-0">{{ analytics.low_risk }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow h-100 border-start-primary border-0">
+                <div class="card-body">
+                    <div class="text-muted">Всего студентов</div>
+                    <div class="h3 mb-0">{{ analytics.total_students }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header">
+            <h6 class="mb-0">Студенты группы риска</h6>
+        </div>
+        <div class="card-body">
+            {% if analytics.top_students %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Студент</th>
+                                <th>Риск</th>
+                                <th>Балл</th>
+                                <th>Причины</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in analytics.top_students %}
+                            <tr>
+                                <td>
+                                    {{ item.student.familiya }} {{ item.student.imya }} {{ item.student.otchestvo|default:"" }}
+                                </td>
+                                <td>
+                                    {% if item.risk_level == "high" %}
+                                        <span class="badge bg-danger">{{ item.risk_label }}</span>
+                                    {% elif item.risk_level == "medium" %}
+                                        <span class="badge bg-warning text-dark">{{ item.risk_label }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">{{ item.risk_label }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.score }}</td>
+                                <td>
+                                    {% if item.reasons %}
+                                        {{ item.reasons|join:", " }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'student_analytics_detail' item.student.id %}" class="btn btn-sm btn-outline-primary">
+                                        Подробнее
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-muted">Данных для аналитики пока нет.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

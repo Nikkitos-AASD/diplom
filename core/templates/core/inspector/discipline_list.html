@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Список дисциплин{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Список дисциплин</h2>
+    <a href="{% url 'create_discipline' %}" class="btn btn-primary">Добавить дисциплину</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Название дисциплины</th>
+                        <th>Преподаватель</th>
+                        <th>Дата создания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for discipline in disciplines %}
+                    <tr>
+                        <td>{{ discipline.name }}</td>
+                        <td>{{ discipline.teacher.full_name }}</td>
+                        <td>{{ discipline.created_at|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">Дисциплины не найдены</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

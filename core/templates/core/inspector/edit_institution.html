@@ -1,0 +1,107 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Редактировать учебное заведение{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">Редактировать учебное заведение</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                <strong>Ошибка!</strong> Пожалуйста, исправьте ошибки ниже.
+                            </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.nazvanie.id_for_label }}" class="form-label">
+                                        Название вуза *
+                                    </label>
+                                    {{ form.nazvanie }}
+                                    {% if form.nazvanie.errors %}
+                                        <div class="text-danger">{{ form.nazvanie.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">
+                                        Email
+                                    </label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                        <div class="text-danger">{{ form.email.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.adres.id_for_label }}" class="form-label">
+                                Адрес
+                            </label>
+                            {{ form.adres }}
+                            {% if form.adres.errors %}
+                                <div class="text-danger">{{ form.adres.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.telefon.id_for_label }}" class="form-label">
+                                        Телефон
+                                    </label>
+                                    {{ form.telefon }}
+                                    {% if form.telefon.errors %}
+                                        <div class="text-danger">{{ form.telefon.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="{{ form.rector.id_for_label }}" class="form-label">
+                                        Ректор
+                                    </label>
+                                    {{ form.rector }}
+                                    {% if form.rector.errors %}
+                                        <div class="text-danger">{{ form.rector.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.inspector.id_for_label }}" class="form-label">
+                                Ответственный инспектор
+                            </label>
+                            {{ form.inspector }}
+                            {% if form.inspector.errors %}
+                                <div class="text-danger">{{ form.inspector.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'institution_list' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Назад
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Сохранить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

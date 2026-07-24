@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Сотрудники{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-3 mb-3 border-bottom">
+        <div>
+            <h1 class="h2 mb-1">Сотрудники</h1>
+            <div class="text-muted">
+                Учебное заведение:
+                {% if institution %}
+                    {{ institution.nazvanie }}
+                {% else %}
+                    Не указано
+                {% endif %}
+            </div>
+        </div>
+        <div>
+            <a href="{% url 'register_employee' %}" class="btn btn-primary">
+                <i class="fas fa-user-plus me-2"></i>Добавить сотрудника
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            {% if employees %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Должность</th>
+                                <th>Факультет</th>
+                                <th>Кафедра</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for employee in employees %}
+                            <tr>
+                                <td>
+                                    {{ employee.familiya }} {{ employee.imya }} {{ employee.otchestvo|default:"" }}
+                                </td>
+                                <td>{{ employee.email }}</td>
+                                <td>{{ employee.get_role_display }}</td>
+                                <td>{{ employee.dolzhnost|default:"—" }}</td>
+                                <td>{{ employee.fakultet|default:"—" }}</td>
+                                <td>{{ employee.kafedra|default:"—" }}</td>
+                                <td>
+                                    {% if employee.is_active %}
+                                        <span class="badge bg-success">Активен</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Неактивен</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <p class="mb-3">Сотрудников пока нет</p>
+                    <a href="{% url 'register_employee' %}" class="btn btn-primary">
+                        Добавить первого сотрудника
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

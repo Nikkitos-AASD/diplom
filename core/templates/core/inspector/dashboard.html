@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Панель инспектора РУМЦ{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-3 mb-3 border-bottom">
+    <h1 class="h2">Панель инспектора РУМЦ</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <span class="me-2 text-muted">
+            {% if user.institution %}
+                {{ user.institution.nazvanie }}
+            {% endif %}
+        </span>
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">Экспорт</button>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-start-primary border-bottom-0 border-end-0 border-top-0 shadow h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-primary text-uppercase mb-1">
+                            Студентов с ООП
+                        </div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">{{ students_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-user-graduate fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Преподаватели (Employee с role="teacher") -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-start-success border-bottom-0 border-end-0 border-top-0 shadow h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-success text-uppercase mb-1">
+                            Преподавателей
+                        </div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">{{ teachers_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-chalkboard-teacher fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Всего сотрудников -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-start-dark border-bottom-0 border-end-0 border-top-0 shadow h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-dark text-uppercase mb-1">
+                            Сотрудников
+                        </div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">{{ employees_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дисциплины -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-start-info border-bottom-0 border-end-0 border-top-0 shadow h-100">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <div class="text-xs fw-bold text-info text-uppercase mb-1">
+                            Дисциплин
+                        </div>
+                        <div class="h5 mb-0 fw-bold text-gray-800">{{ disciplines_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-book fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Быстрые действия -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 fw-bold text-primary">Быстрые действия</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- Студенты -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'register_student' %}" class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-user-plus me-2"></i>Добавить студента
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'student_list' %}" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-list me-2"></i>Список студентов
+                        </a>
+                    </div>
+
+                    <!-- Сотрудники (включая преподавателей) -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'register_employee' %}" class="btn btn-dark w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-user-tie me-2"></i>Добавить сотрудника
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'employee_list' %}" class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-users me-2"></i>Список сотрудников
+                        </a>
+                    </div>
+
+                    <!-- Дисциплины -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'create_discipline' %}" class="btn btn-success w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-plus-circle me-2"></i>Создать дисциплину
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'discipline_list' %}" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-book me-2"></i>Все дисциплины
+                        </a>
+                    </div>
+
+                    <!-- Назначения дисциплин -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'assign_discipline' %}" class="btn btn-outline-info w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-tasks me-2"></i>Назначить дисциплину студенту
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'assign_employee_discipline' %}" class="btn btn-info w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-book-open me-2"></i>Назначить дисциплину преподавателю
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'student_disciplines' %}" class="btn btn-outline-warning w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-graduation-cap me-2"></i>Дисциплины студентов
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'employee_disciplines' %}" class="btn btn-warning w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>Дисциплины преподавателей
+                        </a>
+                    </div>
+
+                    <!-- Учреждения -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'institution_list' %}" class="btn btn-info w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-university me-2"></i>Учебные заведения
+                        </a>
+                    </div>
+
+                    {% if is_main_inspector %}
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'create_institution' %}" class="btn btn-success w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-plus me-2"></i>Добавить вуз
+                        </a>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <a href="{% url 'analytics_dashboard' %}" class="btn btn-dark w-100 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-chart-line me-2"></i>Модуль аналитики
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Управляемые учреждения -->
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 fw-bold text-primary">Закрепленные учебные заведения</h6>
+            </div>
+            <div class="card-body">
+                {% if managed_institutions %}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Название</th>
+                                    <th>Адрес</th>
+                                    <th>Email</th>
+                                    <th>Телефон</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for institution in managed_institutions %}
+                                <tr>
+                                    <td>{{ institution.nazvanie }}</td>
+                                    <td>{{ institution.adres|default:"—" }}</td>
+                                    <td>{{ institution.email|default:"—" }}</td>
+                                    <td>{{ institution.telefon|default:"—" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="fas fa-university fa-3x mb-3"></i>
+                        <p class="mb-0">Для инспектора пока не назначены учебные заведения</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

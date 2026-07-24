@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Назначение дисциплины преподавателю{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4 class="mb-0">Назначение дисциплины преподавателю</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        {{ form.teacher.label_tag }}
+                        {{ form.teacher }}
+                        {% if form.teacher.errors %}
+                            <div class="text-danger mt-1">{{ form.teacher.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.discipline.label_tag }}
+                        {{ form.discipline }}
+                        {% if form.discipline.errors %}
+                            <div class="text-danger mt-1">{{ form.discipline.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.academic_year.label_tag }}
+                        {{ form.academic_year }}
+                        {% if form.academic_year.errors %}
+                            <div class="text-danger mt-1">{{ form.academic_year.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Назначить дисциплину
+                    </button>
+                    <a href="{% url 'teacher_assignments' %}" class="btn btn-secondary">
+                        Отмена
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

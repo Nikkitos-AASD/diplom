@@ -1,0 +1,79 @@
+<!-- templates/includes/sidebar.html -->
+<ul class="nav flex-column">
+    {% if user.is_rumc_chief %}
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'rumc_chief_dashboard' %}active{% endif %}" 
+           href="{% url 'rumc_chief_dashboard' %}">
+            <i class="fas fa-tachometer-alt me-2"></i>Дашборд
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'register_institution' %}active{% endif %}" 
+           href="{% url 'register_institution' %}">
+            <i class="fas fa-school me-2"></i>Учебные заведения
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'register_employee' %}active{% endif %}" 
+           href="{% url 'register_employee' %}">
+            <i class="fas fa-users me-2"></i>Сотрудники
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'generate_report' %}active{% endif %}" 
+           href="{% url 'generate_report' %}">
+            <i class="fas fa-chart-bar me-2"></i>Отчеты
+        </a>
+    </li>
+    
+    {% elif user.is_rumc_inspector %}
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'inspector_dashboard' %}active{% endif %}" 
+           href="{% url 'inspector_dashboard' %}">
+            <i class="fas fa-tachometer-alt me-2"></i>Дашборд
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'register_student' %}active{% endif %}" 
+           href="{% url 'register_student' %}">
+            <i class="fas fa-user-graduate me-2"></i>Студенты
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'assign_teacher' %}active{% endif %}" 
+           href="{% url 'assign_teacher' %}">
+            <i class="fas fa-chalkboard-teacher me-2"></i>Назначения
+        </a>
+    </li>
+    
+    {% elif user.is_grader %}
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'grader_dashboard' %}active{% endif %}" 
+           href="{% url 'grader_dashboard' %}">
+            <i class="fas fa-tachometer-alt me-2"></i>Дашборд
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'upload_report' %}active{% endif %}" 
+           href="{% url 'upload_report' %}">
+            <i class="fas fa-file-upload me-2"></i>Загрузить отчет
+        </a>
+    </li>
+    
+    {% elif user.is_teacher %}
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'teacher_dashboard' %}active{% endif %}" 
+           href="{% url 'teacher_dashboard' %}">
+            <i class="fas fa-tachometer-alt me-2"></i>Мои студенты
+        </a>
+    </li>
+    
+    {% elif user.is_student_role %}
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}" 
+           href="{% url 'student_dashboard' %}">
+            <i class="fas fa-tachometer-alt me-2"></i>Мой профиль
+        </a>
+    </li>
+    {% endif %}
+</ul>

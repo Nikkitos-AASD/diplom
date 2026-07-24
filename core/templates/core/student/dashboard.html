@@ -1,0 +1,210 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Личный кабинет студента{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1>Личный кабинет студента</h1>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row">
+                <!-- Информация о студенте -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Личная информация</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th width="40%">ФИО:</th>
+                                    <td>{{ student.familiya }} {{ student.imya }} {{ student.otchestvo|default:"" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Номер студ. билета:</th>
+                                    <td>{{ student.nomer_stud_bileta|default:"Не указан" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Учебное заведение:</th>
+                                    <td>{{ student.institution.nazvanie }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Факультет:</th>
+                                    <td>{{ student.fakultet|default:"Не указан" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Группа:</th>
+                                    <td>{{ student.group|default:"Не указана" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Курс:</th>
+                                    <td>{{ student.kurs|default:"Не указан" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Нозология:</th>
+                                    <td>{{ student.nosology.nazvanie|default:"Не указана" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                        <!-- Контакты -->
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">Контактная информация</h5>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <th width="40%">Email:</th>
+                                            <td>{{ student.email|default:"Не указан" }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Телефон:</th>
+                                            <td>{{ student.phone|default:"Не указан" }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Рекомендации -->
+                            {% if student.rekomendacii_dlya_studenta %}
+                            <div class="card mt-4">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">Рекомендации для студента</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>{{ student.rekomendacii_dlya_studenta }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Дисциплины -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Мои дисциплины</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if student.studentdiscipline_set.all %}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Семестр</th>
+                                            <th>Дисциплина</th>
+                                            <th>Преподаватель</th>
+                                            <th>Тип</th>
+                                            <th>Оценка</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in student.studentdiscipline_set.all %}
+                                            <tr>
+                                                <td>{{ item.semester }}</td>
+                                                <td>{{ item.discipline.name }}</td>
+                                                <td>
+                                                    {% with assignment=item.discipline.teacherassignment_set.first %}
+                                                        {% if assignment %}
+                                                            {{ assignment.teacher.familiya }} {{ assignment.teacher.imya }} {{ assignment.teacher.otchestvo|default:"" }}
+                                                        {% else %}
+                                                            <span class="text-muted">Не назначен</span>
+                                                        {% endif %}
+                                                    {% endwith %}
+                                                </td>
+                                                <td>{{ item.discipline.get_type_display }}</td>
+                                                <td>
+                                                    {% with report=student.reports.last %}
+                                                        {% if report %}
+                                                            <span class="badge
+                                                                {% if report.status == 'ok' %}bg-success
+                                                                {% elif report.status == 'minor' %}bg-warning text-dark
+                                                                {% elif report.status == 'critical' %}bg-danger
+                                                                {% else %}bg-secondary{% endif %}">
+                                                                {{ report.get_status_display }}
+                                                            </span>
+                                                        {% else %}
+                                                            <span class="text-muted">Нет отчета</span>
+                                                        {% endif %}
+                                                    {% endwith %}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="text-muted mb-0">Дисциплины пока не назначены.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Отчеты об успеваемости -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Отчеты об успеваемости</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if student.reports.all %}
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Дата загрузки</th>
+                                                <th>Статус</th>
+                                                <th>Семестр</th>
+                                                <th>Комментарии</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for report in student.reports.all %}
+                                                <tr>
+                                                    <td>{{ report.uploaded_at|date:"d.m.Y H:i" }}</td>
+                                                    <td>
+                                                        <span class="badge 
+                                                            {% if report.status == 'ok' %}bg-success
+                                                            {% elif report.status == 'minor' %}bg-warning
+                                                            {% elif report.status == 'critical' %}bg-danger
+                                                            {% else %}bg-secondary{% endif %}">
+                                                            {{ report.get_status_display }}
+                                                        </span>
+                                                    </td>
+                                                    <td>{{ report.semester|default:"-" }}</td>
+                                                    <td>{{ report.comments|default:"-" }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <p class="text-muted">Отчеты об успеваемости отсутствуют.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

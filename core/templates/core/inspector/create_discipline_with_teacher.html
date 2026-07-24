@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Создание дисциплины с назначением преподавателя{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>Создание дисциплины с назначением преподавателя</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <h6 class="text-primary mb-3">Информация о дисциплине</h6>
+                    <div class="mb-3">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="text-danger">{{ form.description.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.credits.label_tag }}
+                        {{ form.credits }}
+                        {% if form.credits.errors %}
+                            <div class="text-danger">{{ form.credits.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="text-primary mb-3">Назначение преподавателя</h6>
+                    <div class="mb-3">
+                        {{ form.teacher.label_tag }}
+                        {{ form.teacher }}
+                        {% if form.teacher.errors %}
+                            <div class="text-danger">{{ form.teacher.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.academic_year.label_tag }}
+                        {{ form.academic_year }}
+                        <small class="form-text text-muted">Формат: 2024-2025</small>
+                        {% if form.academic_year.errors %}
+                            <div class="text-danger">{{ form.academic_year.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Создать дисциплину и назначить преподавателя</button>
+                    <a href="{% url 'discipline_list' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

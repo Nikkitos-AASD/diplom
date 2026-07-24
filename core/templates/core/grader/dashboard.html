@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Панель оценок{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-3 mb-3 border-bottom">
+        <div>
+            <h1 class="h2 mb-1">Панель ответственного за оценки</h1>
+            <div class="text-muted">Загрузка отчетов и контроль статусов успеваемости</div>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-primary border-bottom-0 border-end-0 border-top-0 shadow h-100">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-primary text-uppercase mb-1">Студентов</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">{{ students_count|default:0 }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-success border-bottom-0 border-end-0 border-top-0 shadow h-100">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-success text-uppercase mb-1">Без проблем</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">{{ ok_count|default:0 }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-warning border-bottom-0 border-end-0 border-top-0 shadow h-100">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-warning text-uppercase mb-1">Есть задолженности</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">{{ minor_count|default:0 }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-start-danger border-bottom-0 border-end-0 border-top-0 shadow h-100">
+                <div class="card-body">
+                    <div class="text-xs fw-bold text-danger text-uppercase mb-1">Критический риск</div>
+                    <div class="h5 mb-0 fw-bold text-gray-800">{{ critical_count|default:0 }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 fw-bold text-primary">Загрузка нового отчета</h6>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="student" class="form-label">Студент</label>
+                        <select name="student" id="student" class="form-select" required>
+                            <option value="">Выберите студента</option>
+                            {% for student in students %}
+                                <option value="{{ student.id }}">
+                                    {{ student.familiya }} {{ student.imya }} {{ student.otchestvo|default:"" }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="semester" class="form-label">Семестр</label>
+                        <input type="text" name="semester" id="semester" class="form-control" placeholder="Например: 8 семестр" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="status" class="form-label">Статус</label>
+                        <select name="status" id="status" class="form-select" required>
+                            <option value="ok">Не имеет проблем в обучении</option>
+                            <option value="minor">Имеет задолженности - ситуация не критическая</option>
+                            <option value="critical">Имеет задолженности - ситуация критическая</option>
+                            <option value="expel">Готовится к отчислению</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="file" class="form-label">PDF-отчет</label>
+                        <input type="file" name="file" id="file" class="form-control" accept=".pdf" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="comments" class="form-label">Комментарии</label>
+                        <textarea name="comments" id="comments" rows="3" class="form-control" placeholder="Комментарий к отчету"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>Загрузить отчет
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header py-3">
+            <h6 class="m-0 fw-bold text-primary">Последние загруженные отчеты</h6>
+        </div>
+        <div class="card-body">
+            {% if reports %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Студент</th>
+                                <th>Семестр</th>
+                                <th>Статус</th>
+                                <th>Дата загрузки</th>
+                                <th>Файл</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in reports %}
+                                <tr>
+                                    <td>
+                                        {{ report.student.familiya }} {{ report.student.imya }} {{ report.student.otchestvo|default:"" }}
+                                    </td>
+                                    <td>{{ report.semester|default:"-" }}</td>
+                                    <td>
+                                        <span class="badge
+                                            {% if report.status == 'ok' %}bg-success
+                                            {% elif report.status == 'minor' %}bg-warning text-dark
+                                            {% elif report.status == 'critical' %}bg-danger
+                                            {% elif report.status == 'expel' %}bg-dark
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ report.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ report.uploaded_at|date:"d.m.Y H:i" }}</td>
+                                    <td>
+                                        {% if report.file %}
+                                            <a href="{{ report.file.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                Открыть
+                                            </a>
+                                        {% else %}
+                                            <span class="text-muted">Нет файла</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ report.comments|default:"-" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="fas fa-file-alt fa-3x mb-3"></i>
+                    <p class="mb-0">Отчеты пока не загружены</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

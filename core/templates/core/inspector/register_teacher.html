@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация преподавателя{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>Регистрация нового преподавателя</h4>
+            </div>
+            <div class="card-body">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.familiya.label_tag }}
+                            {{ form.familiya }}
+                            {% if form.familiya.errors %}
+                                <div class="text-danger">{{ form.familiya.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.imya.label_tag }}
+                            {{ form.imya }}
+                            {% if form.imya.errors %}
+                                <div class="text-danger">{{ form.imya.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.otchestvo.label_tag }}
+                            {{ form.otchestvo }}
+                            {% if form.otchestvo.errors %}
+                                <div class="text-danger">{{ form.otchestvo.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        <small class="form-text text-muted">На этот email будет отправлено письмо с инструкциями</small>
+                        {% if form.email.errors %}
+                            <div class="text-danger">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.fakultet.label_tag }}
+                            {{ form.fakultet }}
+                            {% if form.fakultet.errors %}
+                                <div class="text-danger">{{ form.fakultet.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.kafedra.label_tag }}
+                            {{ form.kafedra }}
+                            {% if form.kafedra.errors %}
+                                <div class="text-danger">{{ form.kafedra.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Зарегистрировать преподавателя</button>
+                    <a href="{% url 'teacher_assignments' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

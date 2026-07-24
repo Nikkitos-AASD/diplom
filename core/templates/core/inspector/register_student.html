@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% block title %}Регистрация студента{% endblock %}
+
+{% block content %}
+<style>
+  /* Резерв места для ошибок, чтобы форма не «прыгала» при неудачной валидации */
+  .error-box {
+    min-height: 1.25rem;
+    margin-top: 0.25rem;
+    display: block;
+  }
+</style>
+
+<div class="container-xxl py-3">
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h4 class="mb-1">
+            <i class="fas fa-user-plus me-2"></i>Регистрация нового студента
+          </h4>
+          <small class="opacity-75">
+            Учебное заведение:
+            {{ user.institution.nazvanie|default:"Не указано" }}
+          </small>
+        </div>
+        <a href="{% url 'inspector_dashboard' %}" class="btn btn-outline-light btn-sm">
+          Назад
+        </a>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- Основная сетка карточек -->
+        <div class="row g-3">
+
+          <!-- Личная информация -->
+          <div class="col-12 col-xl-6">
+            <!-- h-100 выравнивает высоту карточек в одном ряду -->
+            <div class="card border-0 bg-light h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  <i class="fas fa-user me-2"></i>Личная информация
+                </h5>
+
+                <!-- align-items-end выравнивает инпуты строго по нижней линии -->
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.familiya.label }} *</label>
+                    {{ form.familiya }}
+                    <div class="text-danger small error-box">{{ form.familiya.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.imya.label }} *</label>
+                    {{ form.imya }}
+                    <div class="text-danger small error-box">{{ form.imya.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.otchestvo.label }}</label>
+                    {{ form.otchestvo }}
+                    <div class="text-danger small error-box">{{ form.otchestvo.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label mb-0">{{ form.email.label }}</label>
+                    {% if form.email.help_text %}
+                      <!-- Подсказка перенесена наверх, чтобы не ломать выравнивание -->
+                      <div class="form-text mt-0 mb-1" style="font-size: 0.75rem;">{{ form.email.help_text }}</div>
+                    {% else %}
+                      <!-- Компенсация высоты, если подсказки нет, но отступ нужен -->
+                      <div class="mt-2"></div>
+                    {% endif %}
+                    {{ form.email }}
+                    <div class="text-danger small error-box">{{ form.email.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">{{ form.phone.label|default:"Телефон" }}</label>
+                    {{ form.phone }}
+                    <div class="text-danger small error-box">{{ form.phone.errors }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Учебная информация -->
+          <div class="col-12 col-xl-6">
+            <div class="card border-0 bg-light h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  <i class="fas fa-graduation-cap me-2"></i>Учебная информация
+                </h5>
+
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.fakultet.label|default:"Факультет" }}</label>
+                    {{ form.fakultet }}
+                    <div class="text-danger small error-box">{{ form.fakultet.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.napravlenie_podgotovki.label|default:"Направление" }}</label>
+                    {{ form.napravlenie_podgotovki }}
+                    <div class="text-danger small error-box">{{ form.napravlenie_podgotovki.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.uroven_obrazovaniya.label|default:"Уровень" }}</label>
+                    {{ form.uroven_obrazovaniya }}
+                    <div class="text-danger small error-box">{{ form.uroven_obrazovaniya.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.group.label|default:"Группа" }}</label>
+                    {{ form.group }}
+                    <div class="text-danger small error-box">{{ form.group.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.kurs.label|default:"Курс" }}</label>
+                    {{ form.kurs }}
+                    <div class="text-danger small error-box">{{ form.kurs.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">{{ form.nomer_stud_bileta.label|default:"Студенческий билет" }}</label>
+                    {{ form.nomer_stud_bileta }}
+                    <div class="text-danger small error-box">{{ form.nomer_stud_bileta.errors }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Статус и документы -->
+          <div class="col-12 col-xl-6">
+            <div class="card border-0 bg-light h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  <i class="fas fa-stethoscope me-2"></i>Статус и документы
+                </h5>
+
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.disability_category.label }}</label>
+                    {{ form.disability_category }}
+                    <div class="text-danger small error-box">{{ form.disability_category.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.disability_group.label }}</label>
+                    {{ form.disability_group }}
+                    <div class="text-danger small error-box">{{ form.disability_group.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.disability_expiry_date.label|default:"Срок" }}</label>
+                    {{ form.disability_expiry_date }}
+                    <div class="text-danger small error-box">{{ form.disability_expiry_date.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <label class="form-label">{{ form.disability_document.label|default:"Документ" }}</label>
+                    {{ form.disability_document }}
+                    <div class="text-danger small error-box">{{ form.disability_document.errors }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нарушения здоровья -->
+          <div class="col-12 col-xl-6">
+            <div class="card border-0 bg-light h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  <i class="fas fa-heartbeat me-2"></i>Нарушения здоровья
+                </h5>
+
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.vision_impairment.label }}</label>
+                    {{ form.vision_impairment }}
+                    <div class="text-danger small error-box">{{ form.vision_impairment.errors }}</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.hearing_impairment.label }}</label>
+                    {{ form.hearing_impairment }}
+                    <div class="text-danger small error-box">{{ form.hearing_impairment.errors }}</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ form.oda_impairment.label }}</label>
+                    {{ form.oda_impairment }}
+                    <div class="text-danger small error-box">{{ form.oda_impairment.errors }}</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Рекомендации и условия -->
+          <div class="col-12">
+            <div class="card border-0 bg-light h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-3">
+                  <i class="fas fa-clipboard-list me-2"></i>Рекомендации и условия
+                </h5>
+
+                <div class="row g-3">
+                  <div class="col-12 col-lg-6">
+                    <label class="form-label">{{ form.rekomendacii_dlya_studenta.label|default:"Для студента" }}</label>
+                    {{ form.rekomendacii_dlya_studenta }}
+                    <div class="text-danger small error-box">{{ form.rekomendacii_dlya_studenta.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-lg-6">
+                    <label class="form-label">{{ form.rekomendacii_dlya_prepodavatelya.label|default:"Для преподавателя" }}</label>
+                    {{ form.rekomendacii_dlya_prepodavatelya }}
+                    <div class="text-danger small error-box">{{ form.rekomendacii_dlya_prepodavatelya.errors }}</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">{{ form.special_conditions.label|default:"Особые условия обучения" }}</label>
+                    {{ form.special_conditions }}
+                    <div class="text-danger small error-box">{{ form.special_conditions.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-lg-6">
+                    <label class="form-label">{{ form.assistive_technology.label|default:"ТСР" }}</label>
+                    {{ form.assistive_technology }}
+                    <div class="text-danger small error-box">{{ form.assistive_technology.errors }}</div>
+                  </div>
+
+                  <div class="col-12 col-lg-6">
+                    <label class="form-label">{{ form.additional_impairments.label|default:"Другие нарушения" }}</label>
+                    {{ form.additional_impairments }}
+                    <div class="text-danger small error-box">{{ form.additional_impairments.errors }}</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="d-flex flex-column flex-md-row gap-2 mt-4">
+          <button type="submit" class="btn btn-success btn-lg flex-fill">
+            <i class="fas fa-save me-2"></i>Зарегистрировать
+          </button>
+          <a href="{% url 'inspector_dashboard' %}" class="btn btn-outline-secondary btn-lg flex-fill">
+            Отмена
+          </a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Создание дисциплины{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>Создание новой дисциплины</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.credits.label_tag }}
+                            {{ form.credits }}
+                            {% if form.credits.errors %}
+                                <div class="text-danger">{{ form.credits.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.hours_semester.label_tag }}
+                            {{ form.hours_semester }}
+                            {% if form.hours_semester.errors %}
+                                <div class="text-danger">{{ form.hours_semester.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.type.label_tag }}
+                            {{ form.type }}
+                            {% if form.type.errors %}
+                                <div class="text-danger">{{ form.type.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.lectures_hours.label_tag }}
+                            {{ form.lectures_hours }}
+                            {% if form.lectures_hours.errors %}
+                                <div class="text-danger">{{ form.lectures_hours.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.practice_hours.label_tag }}
+                            {{ form.practice_hours }}
+                            {% if form.practice_hours.errors %}
+                                <div class="text-danger">{{ form.practice_hours.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.lab_hours.label_tag }}
+                            {{ form.lab_hours }}
+                            {% if form.lab_hours.errors %}
+                                <div class="text-danger">{{ form.lab_hours.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Формы контроля</label>
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-check">
+                                    {{ form.has_kp }}
+                                    {{ form.has_kp.label_tag }}
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-check">
+                                    {{ form.has_kr }}
+                                    {{ form.has_kr.label_tag }}
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-check">
+                                    {{ form.has_rgr }}
+                                    {{ form.has_rgr.label_tag }}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    {{ form.has_tests }}
+                                    {{ form.has_tests.label_tag }}
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-check">
+                                    {{ form.has_exam }}
+                                    {{ form.has_exam.label_tag }}
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    {{ form.has_pass }}
+                                    {{ form.has_pass.label_tag }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                       {{ form.kafedra.label_tag }}
+                        {{ form.kafedra }}
+                        {% if form.kafedra.errors %}
+                            <div class="text-danger">{{ form.kafedra.errors }}</div>
+                        {% endif %}
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Создать дисциплину</button>
+                    <a href="{% url 'discipline_list' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+   

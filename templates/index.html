@@ -1,0 +1,105 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-university text-primary me-3"></i>
+                РУМЦ Новосибирской области
+            </h1>
+            <p class="lead mb-4">
+                Система мониторинга студентов с особыми образовательными потребностями
+            </p>
+            
+            {% if not user.is_authenticated %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Вход в систему</h5>
+                            <p class="card-text text-muted">
+                                Для доступа к системе требуется авторизация
+                            </p>
+                            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Войти
+                            </a>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    Или войдите через <a href="/admin/">админ-панель</a>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-success">
+                <h5>Добро пожаловать, {{ user.get_full_name|default:user.username }}!</h5>
+                <p class="mb-0">Вы вошли как <strong>{{ user.get_role_display }}</strong></p>
+                {% if user.needs_password_change %}
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Пожалуйста, смените временный пароль
+                    <a href="{% url 'change_password' %}" class="btn btn-warning btn-sm ms-2">
+                        Сменить пароль
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-tachometer-alt fa-3x text-primary mb-3"></i>
+                            <h5>Панель управления</h5>
+                            <p class="text-muted">Основная информация и статистика</p>
+                            {% if user.is_rumc_chief %}
+                            <a href="{% url 'rumc_chief_dashboard' %}" class="btn btn-outline-primary btn-sm">
+                                Перейти
+                            </a>
+                            {% elif user.is_rumc_inspector %}
+                            <a href="{% url 'inspector_dashboard' %}" class="btn btn-outline-primary btn-sm">
+                                Перейти
+                            </a>
+                            {% elif user.is_grader %}
+                            <a href="{% url 'grader_dashboard' %}" class="btn btn-outline-primary btn-sm">
+                                Перейти
+                            </a>
+                            {% elif user.is_teacher %}
+                            <a href="{% url 'teacher_dashboard' %}" class="btn btn-outline-primary btn-sm">
+                                Перейти
+                            </a>
+                            {% elif user.is_student_role %}
+                            <a href="{% url 'student_dashboard' %}" class="btn btn-outline-primary btn-sm">
+                                Перейти
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-user-graduate fa-3x text-success mb-3"></i>
+                            <h5>Студенты</h5>
+                            <p class="text-muted">Управление базой студентов с ООП</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                            <h5>Отчеты</h5>
+                            <p class="text-muted">Аналитика и отчетность</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

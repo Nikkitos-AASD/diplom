@@ -1,0 +1,97 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Назначение преподавателя студенту{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">Назначение преподавателя студенту</h1>
+      <div class="text-muted">
+        Учреждение: {{ institution.nazvanie|default:"Не указано" }}
+      </div>
+    </div>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header">
+        <strong>Шаг 1.</strong> Выберите преподавателя
+      </div>
+      <div class="card-body">
+        <label for="{{ form.teacher.id_for_label }}" class="form-label">
+          {{ form.teacher.label }}
+        </label>
+        {{ form.teacher }}
+        {% if form.teacher.errors %}
+          <div class="text-danger small mt-2">
+            {{ form.teacher.errors }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <strong>Шаг 2.</strong> Выберите студента
+      </div>
+      <div class="card-body">
+        {% if form.student.errors %}
+          <div class="alert alert-danger py-2">
+            {{ form.student.errors }}
+          </div>
+        {% endif %}
+
+        {% if students %}
+          <div class="list-group">
+            {% for s in students %}
+              <label class="list-group-item list-group-item-action">
+                <div class="d-flex align-items-start gap-3">
+                  <input
+                    class="form-check-input mt-1"
+                    type="radio"
+                    name="student"
+                    value="{{ s.id }}"
+                    {% if form.data.student == s.id|stringformat:"s" %}checked{% endif %}
+                  >
+
+                  <div class="flex-grow-1">
+                    <div class="fw-semibold">
+                      {{ s.familiya }} {{ s.imya }} {{ s.otchestvo|default:"" }}
+                    </div>
+
+                    <div class="small text-muted mt-1">
+                      Факультет: {{ s.fakultet|default:"—" }} |
+                      Группа: {{ s.group|default:"—" }} |
+                      Курс: {% if s.kurs %}{{ s.kurs }}{% else %}—{% endif %}
+                    </div>
+                  </div>
+                </div>
+              </label>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 mt-3">
+            Назначить
+          </button>
+        {% else %}
+          <div class="text-center text-muted py-4">
+            В этом учреждении нет студентов.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

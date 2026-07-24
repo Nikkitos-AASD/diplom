@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Назначение дисциплины{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4 class="mb-0">Назначение дисциплины студенту</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        {{ form.student.label_tag }}
+                        {{ form.student }}
+                        {% if form.student.errors %}
+                            <div class="text-danger mt-1">{{ form.student.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.discipline.label_tag }}
+                        {{ form.discipline }}
+                        {% if form.discipline.errors %}
+                            <div class="text-danger mt-1">{{ form.discipline.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.semester.label_tag }}
+                        {{ form.semester }}
+                        {% if form.semester.errors %}
+                            <div class="text-danger mt-1">{{ form.semester.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Назначить дисциплину</button>
+                    <a href="{% url 'student_disciplines' %}" class="btn btn-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
